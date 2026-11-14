@@ -1,7 +1,7 @@
-@use 'normalize';
-@use 'adelheid-reset';
-@use 'theme';
-@use 'defs';
+@use "normalize";
+@use "adelheid-reset";
+@use "theme";
+@use "defs";
 
 :root {
 	@include defs.root-defs;
@@ -39,28 +39,44 @@
 }
 
 html {
-	font-family: 'Noto Sans', sans-serif;
+	font-family: "Noto Sans", sans-serif;
 }
 
-body, h1, h2, h3, h4, h5, h6, p, small {
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+small {
 	line-height: 1.6; // Unsure
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	margin: 0;
 }
 
-h1, h2 {
+h1,
+h2 {
 	padding-top: 1.75rem;
 	padding-bottom: 0.2rem;
 }
 
-h3, h4 {
+h3,
+h4 {
 	padding-top: 1.2rem;
 	padding-bottom: 0.1rem;
 }
 
-h5, h6 {
+h5,
+h6 {
 	padding-top: 0.75rem;
 	padding-bottom: 0;
 }
@@ -109,7 +125,9 @@ small {
 	font-size: 0.889rem;
 }
 
-table, th, td {
+table,
+th,
+td {
 	border: 1px solid var(--color-on-background);
 }
 
@@ -164,7 +182,8 @@ a:active {
 	background: var(--color-on-background);
 }
 
-.roundable { // Primarily used for logo
+.roundable {
+	// Primarily used for logo
 	border-radius: 12%; /* Adjust the value for desired roundness */
 	overflow: hidden; /* This is important to clip the overflowing content */
 }
@@ -186,105 +205,105 @@ a:active {
 }
 
 .legal-format {
-  ol {
-    list-style: none;
-    counter-reset: item;
-    margin: 0;
-    padding: 0;
-  }
+	ol {
+		list-style: none;
+		counter-reset: item;
+		margin: 0;
+		padding: 0;
+	}
 
-  ol > li {
-    display: table;
-    margin-bottom: 0.6em;
-    counter-increment: item;
-  }
+	ol > li {
+		display: table;
+		margin-bottom: 0.6em;
+		counter-increment: item;
+	}
 
-  ol > li::before {
-    display: table-cell;
-    padding-right: 0.6em;
-    text-transform: none;
-  }
+	ol > li::before {
+		display: table-cell;
+		padding-right: 0.6em;
+		text-transform: none;
+	}
 
-  /* Default decimal (type="1" or no type) */
-  ol:not([type]),
-  ol[type="1"] {
-    counter-reset: item;
-  }
+	/* Default decimal (type="1" or no type) */
+	ol:not([type]),
+	ol[type="1"] {
+		counter-reset: item;
+	}
 
-  ol:not([type]) > li::before,
-  ol[type="1"] > li::before {
-    content: counters(item, ".") ". ";
-    text-transform: none;
-  }
+	ol:not([type]) > li::before,
+	ol[type="1"] > li::before {
+		content: counters(item, ".") ". ";
+		text-transform: none;
+	}
 
-  li ol:not([type]),
-  li ol[type="1"] {
-    counter-reset: item;
-  }
+	li ol:not([type]),
+	li ol[type="1"] {
+		counter-reset: item;
+	}
 
-  li ol:not([type]) > li::before,
-  li ol[type="1"] > li::before {
-    content: counters(item, ".") " ";
-    text-transform: none;
-  }
+	li ol:not([type]) > li::before,
+	li ol[type="1"] > li::before {
+		content: counters(item, ".") " ";
+		text-transform: none;
+	}
 
-  /* Lower alpha (a, b, c, ...) */
-  ol[type="a" s] > li::before {
-    content: "(" counter(item, lower-alpha) ") ";
-    text-transform: none;
-  }
+	/* Lower alpha (a, b, c, ...) */
+	ol[type="a" s] > li::before {
+		content: "(" counter(item, lower-alpha) ") ";
+		text-transform: none;
+	}
 
-  li ol[type="a" s] {
-    counter-reset: item;
-  }
+	li ol[type="a" s] {
+		counter-reset: item;
+	}
 
-  li ol[type="a" s] > li::before {
-    content: "(" counter(item, lower-alpha) ") ";
-    text-transform: none;
-  }
+	li ol[type="a" s] > li::before {
+		content: "(" counter(item, lower-alpha) ") ";
+		text-transform: none;
+	}
 
-  /* Upper alpha (A, B, C, ...) */
-  ol[type="A" s] > li::before {
-    content: counter(item, upper-alpha) ". ";
-    text-transform: none;
-  }
+	/* Upper alpha (A, B, C, ...) */
+	ol[type="A" s] > li::before {
+		content: counter(item, upper-alpha) ". ";
+		text-transform: none;
+	}
 
-  li ol[type="A" s] {
-    counter-reset: item;
-  }
+	li ol[type="A" s] {
+		counter-reset: item;
+	}
 
-  li ol[type="A" s] > li::before {
-    content: counter(item, upper-alpha) ". ";
-    text-transform: none;
-  }
+	li ol[type="A" s] > li::before {
+		content: counter(item, upper-alpha) ". ";
+		text-transform: none;
+	}
 
-  /* Lower Roman (i, ii, iii, ...) */
-  ol[type="i" s] > li::before {
-    content: "(" counter(item, lower-roman) ") ";
-    text-transform: none;
-  }
+	/* Lower Roman (i, ii, iii, ...) */
+	ol[type="i" s] > li::before {
+		content: "(" counter(item, lower-roman) ") ";
+		text-transform: none;
+	}
 
-  li ol[type="i" s] {
-    counter-reset: item;
-  }
+	li ol[type="i" s] {
+		counter-reset: item;
+	}
 
-  li ol[type="i" s] > li::before {
-    content: "(" counter(item, lower-roman) ") ";
-    text-transform: none;
-  }
+	li ol[type="i" s] > li::before {
+		content: "(" counter(item, lower-roman) ") ";
+		text-transform: none;
+	}
 
-  /* Upper Roman (I, II, III, ...) */
-  ol[type="I" s] > li::before {
-    content: counter(item, upper-roman) ". ";
-    text-transform: none;
-  }
+	/* Upper Roman (I, II, III, ...) */
+	ol[type="I" s] > li::before {
+		content: counter(item, upper-roman) ". ";
+		text-transform: none;
+	}
 
-  li ol[type="I" s] {
-    counter-reset: item;
-  }
+	li ol[type="I" s] {
+		counter-reset: item;
+	}
 
-  li ol[type="I" s] > li::before {
-    content: counter(item, upper-roman) ". ";
-    text-transform: none;
-  }
+	li ol[type="I" s] > li::before {
+		content: counter(item, upper-roman) ". ";
+		text-transform: none;
+	}
 }

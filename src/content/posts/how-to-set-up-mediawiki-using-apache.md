@@ -1,11 +1,11 @@
 ---
-title: 'How to Set Up MediaWiki Using Apache'
+title: "How to Set Up MediaWiki Using Apache"
 pubDate: 2024-04-07T19:07:00
 timeZone: "America/New_York"
-summary: 'Learn about how to set up your own wiki or family of wikis!'
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['tutorial', 'web', 'cloud', 'mediawiki']
+summary: "Learn about how to set up your own wiki or family of wikis!"
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["tutorial", "web", "cloud", "mediawiki"]
 ---
 
 We recently got involved in a wiki project, [which you can check out here](https://soulsborne.wiki/). Soon after that, we concluded that having internal wikis for our own titles would be a really good way to supplement and enhance our game design documents. However, we quickly realized that MediaWiki's official tutorials are quite lacking; they make a lot of assumptions about what you know, and so we found it difficult to follow, requiring lots of extra research outside of the official help articles.
@@ -17,11 +17,12 @@ In this step-by-step guide, we will go over how to set up a wiki using [MediaWik
 We will be using a Google Cloud E2-small VM running Debian 12. We use Cloudflare for our domain registration, DNS, and caching.
 
 We'll be making the following assumptions:
-* You understand how to portforward or enable HTTP/HTTPS traffic on your local setup or cloud provider.
-* If using a cloud provider, you have a basic understanding of how to set up a new virtual machine on said cloud provider.
-* You understand how to run commands in a Linux terminal.
-* You understand how to SSH into a server, and how to use the `scp` command.
-* You understand how to modify basic DNS records.
+
+- You understand how to portforward or enable HTTP/HTTPS traffic on your local setup or cloud provider.
+- If using a cloud provider, you have a basic understanding of how to set up a new virtual machine on said cloud provider.
+- You understand how to run commands in a Linux terminal.
+- You understand how to SSH into a server, and how to use the `scp` command.
+- You understand how to modify basic DNS records.
 
 ## Setup
 
@@ -64,7 +65,8 @@ After that, restart the service and ensure it runs automatically on startup:
 You will want to secure your database installation using the following command:  
 `sudo mysql_secure_installation`
 
-Follow the prompt:  
+Follow the prompt:
+
 ```
 In order to log into MariaDB to secure it, we'll need the current
 password for the root user. If you've just installed MariaDB, and
@@ -74,7 +76,8 @@ Enter current password for root (enter for none): <enter root password or press 
 OK, successfully used password, moving on...
 ```
 
-You may see the following message:  
+You may see the following message:
+
 ```
 Setting the root password or using the unix_socket ensures that nobody
 can log into the MariaDB root user without the proper authorization.
@@ -86,7 +89,8 @@ Switch to unix_socket authentication [Y/n]
 
 If it tells you that you can safely answer 'n' at each step, then do so.
 
-Otherwise, follow the prompts as shown:  
+Otherwise, follow the prompts as shown:
+
 ```
 Enter current password for root (enter for none): <password or enter>
 Set root password? [Y/n]: Y
@@ -94,7 +98,8 @@ New password: <password>
 Re-enter new password: <password>
 ```
 
-From here, answer the prompts as shown:  
+From here, answer the prompts as shown:
+
 ```
 Remove anonymous users? [Y/n]: Y
 Disallow root login remotely? [Y/n]: Y
@@ -120,7 +125,8 @@ This command will install useful dependencies that the MediaWiki software will a
 Open the PHP initialization file using your favorite text editor:  
 `sudo vim /etc/php/*/apache2/php.ini`
 
-You will need to search through the file to find various parameters listed below and ensure they are set how you like. In Vim, you initiate a search by typing `:/` and then type what you want to search for. In order to start editing, you can type `a` and then begin editing, navigating with the arrow keys. To stop editing, press the `Esc` key.  
+You will need to search through the file to find various parameters listed below and ensure they are set how you like. In Vim, you initiate a search by typing `:/` and then type what you want to search for. In order to start editing, you can type `a` and then begin editing, navigating with the arrow keys. To stop editing, press the `Esc` key.
+
 ```
 file_uploads = On
 allow_url_fopen = On
@@ -140,7 +146,7 @@ Finally, you'll want to save the file and exit. If using Vim, press `Esc` to sto
 
 ### Create a MediaWiki Database
 
-The database name you pick is sort of like a 'Wiki ID', so choose something identifiable. For this tutorial, we'll just go with `main`. 
+The database name you pick is sort of like a 'Wiki ID', so choose something identifiable. For this tutorial, we'll just go with `main`.
 
 Note for those who want to create a family of wikis: When you create your wiki database, you'll be creating a system user for the database. If you plan to make a connected family of wikis, you'll need to create a database for each one, and each one also needs to have its own system user. If you want to share data across your family of wikis, such as the user table, you'll need to select a wiki whose database is the 'main' database, with other database system users having the correct permissions for the main database. If you have a connected family of wikis, it's likely you'll have a meta wiki, so you could make the meta wiki first and use that database as the main one.
 
@@ -156,7 +162,8 @@ Create a database user called `sysadmin` (or whatever name you prefer) and selec
 Grant `sysadmin` full database access:  
 `GRANT ALL PRIVILEGES ON main.* TO 'sysadmin'@'localhost' IDENTIFIED BY 'password' WITH GRANT OPTION;`
 
-Save your changes and exit:  
+Save your changes and exit:
+
 ```
 FLUSH PRIVILEGES;
 EXIT;
@@ -169,7 +176,8 @@ You can find the latest MediaWiki version [here](https://www.mediawiki.org/wiki/
 Change to the `/tmp` directory and download MediaWiki:  
 `cd /tmp && wget https://releases.wikimedia.org/mediawiki/1.41/mediawiki-1.41.1.tar.gz`
 
-Create an installation directory and extract the contents into that directory:  
+Create an installation directory and extract the contents into that directory:
+
 ```
 sudo mkdir -p /var/www/html/mediawiki
 sudo tar -zxvf mediawiki-*.tar.gz
@@ -184,7 +192,8 @@ Adjust ownership and permissions:
 We now need to create an Apache2 configuration file for our MediaWiki installation:  
 `sudo vim /etc/apache2/sites-available/mediawiki.conf`
 
-You can copy and paste these contents into the file:  
+You can copy and paste these contents into the file:
+
 ```
 <VirtualHost *:80>
   ServerAdmin <email>
@@ -322,6 +331,7 @@ In order for users to upload images to your wiki, you need to make sure your ser
 First, ensure your upload directory has the correct permissions. If you changed your upload directory using `$wgUploadDirectory` then adjust these commands as necessary, but for our purposes we will refer to the upload directory as `/var/www/html/mediawiki/images`.
 
 Run the following commands:
+
 ```
 sudo chmod -R 755 /var/www/html/mediawiki/images
 sudo chmod -R -x+X /var/www/html/mediawiki/images
@@ -329,13 +339,14 @@ sudo chown -R www-data:www-data /var/www/html/mediawiki/images
 ```
 
 These commands ensure the following:
-* User can read, write, and execute. Group can read and execute. World can read and execute.
-* Only folders have executable permissions; files do not.
-* The server user owns the images directory and can make modifications and additions.
+
+- User can read, write, and execute. Group can read and execute. World can read and execute.
+- Only folders have executable permissions; files do not.
+- The server user owns the images directory and can make modifications and additions.
 
 Once this is done, you can edit `LocalSettings.php` and set `$wgEnableUploads = true;`.
 
-If you follow the instructions below to create a family of wikis and only want uploads enabled on some wikis instead of all of them, then delete `$wgEnableUploads = true;` from `LocalSettings.php` and put it in each wiki-specific `LocalSettings_<wikiID>.php` file instead. 
+If you follow the instructions below to create a family of wikis and only want uploads enabled on some wikis instead of all of them, then delete `$wgEnableUploads = true;` from `LocalSettings.php` and put it in each wiki-specific `LocalSettings_<wikiID>.php` file instead.
 
 ## Creating a Wiki Family
 
@@ -344,7 +355,6 @@ This section of the tutorial will teach you how to create multiple wikis that us
 ### Create Databases
 
 You will need to create the databases for each wiki first. Keep in mind this assumes you've done all of the above. If creating a family of wikis, you need to designate one wiki database to be the main one. For our purposes, this will be the first wiki database we created, `main`.
-
 
 Step 1. Begin interacting with the database software:  
 `sudo mysql -u root -p`
@@ -358,7 +368,8 @@ Step 3. Create a database user called `newwikiadmin` and select a password:
 Step 4. Grant `newwikiadmin` full access to the `newwiki` database:  
 `GRANT ALL PRIVILEGES ON newwiki.* TO 'newwikiadmin'@'localhost' IDENTIFIED BY 'newpassword' WITH GRANT OPTION;`
 
-Step 5. Next, you'll need to grant your `newwikiadmin` database user access to the `user`, `user_properties`, and `actor` tables.  
+Step 5. Next, you'll need to grant your `newwikiadmin` database user access to the `user`, `user_properties`, and `actor` tables.
+
 ```
 GRANT SELECT, UPDATE, INSERT, ALTER on main.user to 'newwikiadmin'@'localhost';
 GRANT SELECT, UPDATE, INSERT, ALTER on main.actor to 'newwikiadmin'@'localhost';
@@ -368,7 +379,8 @@ GRANT CREATE, INDEX, ALTER on main.user_autocreate_serial to 'newwikiadmin'@'loc
 
 Repeat steps 2 through 5 for each wiki you want to create, creating a separate user for each database, each with a unique password.
 
-Save your changes and exit:  
+Save your changes and exit:
+
 ```
 FLUSH PRIVILEGES;
 EXIT;
@@ -382,7 +394,8 @@ Make sure you point your other wiki subdomains to the server hosting the wikis; 
 
 You'll also need to modify your Apache configuration (`sudo vim /etc/apache2/sites-available/mediawiki.conf`) slightly. Add whatever URLs you are using for your other wikis to the `ServerAlias` section, separated by commas. You can use wildcards here to make it easier if you like, such as using `*.example.com` to cover all subdomains for `example.com`.
 
-Example:  
+Example:
+
 ```
 <VirtualHost *:80>
   ServerAdmin <email>
@@ -390,7 +403,7 @@ Example:
   ServerName <IP/domain of host machine>
   ServerAlias *.example.com
 #  ErrorDocument 404 /404.html # Uncomment this line if you want to create a custom 404 page placed in the document root
-  
+
   <Directory /var/www/html/mediawiki/>
     Options +FollowSymlinks
     AllowOverride All
@@ -417,7 +430,8 @@ At this point, you should now visit all of your other wikis in the browser and g
 
 Rename each of the generated `LocalSettings.php` files in turn, following the same format as above, using the same name as your wiki database names, `LocalSettings_<wikiID>.php`, and move all of your `LocalSettings` files into the MediaWiki directory mentioned above.
 
-After that, create a new `LocalSettings.php` file in your MediaWiki directory and enter the following:  
+After that, create a new `LocalSettings.php` file in your MediaWiki directory and enter the following:
+
 ```
 <?php
 $wikis = [
@@ -470,7 +484,8 @@ Next, edit `LocalSettings.php` and put `$wgScriptPath` and `$wgArticlePath` as m
 
 If you want to change your root domain so that `https://mywiki.com/index.php/Main_Page` is just `https://mywiki.com/`, additionally add `$wgMainPageIsDomainRoot = true;` to the file.
 
-Your `LocalSettings.php` file will now contain something like this:  
+Your `LocalSettings.php` file will now contain something like this:
+
 ```
 ...
 // Add any settings that should apply to all wikis below this line
@@ -486,7 +501,8 @@ Save and quit when you are done.
 Now we need to modify our Apache configuration:  
 `sudo vim /etc/apache2/sites-available/mediawiki.conf`
 
-Add the rewrite rules as provided by the linked website. For us, our configuration file now looks something like:  
+Add the rewrite rules as provided by the linked website. For us, our configuration file now looks something like:
+
 ```
 <VirtualHost *:80>
   ServerAdmin contact@example.com
@@ -494,7 +510,7 @@ Add the rewrite rules as provided by the linked website. For us, our configurati
   ServerName example.com
   ServerAlias *.example.com
 #  ErrorDocument 404 /404.html # Uncomment this line if you want to create a custom 404 page placed in the document root
-  
+
   <Directory /var/www/html/mediawiki/>
     Options +FollowSymlinks
     AllowOverride All
@@ -547,6 +563,7 @@ Start by modifying the Apache configuration:
 `sudo vim /etc/apache2/sites-available/mediawiki.conf`
 
 Add the following rewrite rules to the beginning:
+
 ```
 # Redirect favicon.ico based on which wiki we are on
 RewriteCond %{REQUEST_URI} ^/favicon\.ico
@@ -575,7 +592,7 @@ Our Apache configuration now looks something like this:
   ServerName example.com
   ServerAlias *.example.com
 #  ErrorDocument 404 /404.html # Uncomment this line if you want to create a custom 404 page placed in the document root
-  
+
   <Directory /var/www/html/mediawiki/>
     Options +FollowSymlinks
     AllowOverride All
@@ -638,7 +655,8 @@ Please note that these changes may take a while to fully reflect on your end if 
 
 You might notice that when you do an action, such as edit, delete, or check a page's history, the URLs are not short. There's an easy fix for that: `$wgActionPaths`.
 
-Add the following to your `LocalSettings.php`:  
+Add the following to your `LocalSettings.php`:
+
 ```
 ...
 // Adjust action path URLs
@@ -669,7 +687,8 @@ You can edit the list of actions to include whatever actions you like, but that 
 
 ## Diff Pages
 
-Lastly, you might notice that `diff` pages are quite ugly. Certain pages are a little more difficult to get right, and may require you to create a custom function or work with MediaWiki hooks. In our case, you can add the following to your `LocalSettings.php`:  
+Lastly, you might notice that `diff` pages are quite ugly. Certain pages are a little more difficult to get right, and may require you to create a custom function or work with MediaWiki hooks. In our case, you can add the following to your `LocalSettings.php`:
+
 ```
 function prettyDiffURLs($title, &$url, $query) {
 	if( preg_match('/diff=(\w+)&oldid=(\w+)/', $query, $matches) ) {
@@ -681,6 +700,7 @@ function prettyDiffURLs($title, &$url, $query) {
 }
 $wgHooks['GetLocalURL::Internal'][] = 'prettyDiffURLs';
 ```
+
 Again, modify this to match whatever URL schema you prefer.
 
 Note that this doesn't seem to affect diff pages viewed via the Revision Slider extension, but it will work for diffs viewed normally, such as from the watchlist page.
@@ -694,11 +714,13 @@ You may or may not want to add the [AntiSpoof extension](https://www.mediawiki.o
 Start by following the AntiSpoof instructions until it mentions shared databases. Then follow these instructions:
 
 Add 'spoofuser' to `$wgSharedTables` in `LocalSettings.php` like so:
+
 ```
 $wgSharedTables = array_merge( $wgSharedTables, ['user', 'user_properties', 'user_autocreate_serial', 'actor', 'spoofuser'] );
 ```
 
 In your database software, make the following changes:
+
 ```
 GRANT ALL PRIVILEGES on main.spoofuser to 'newwikiadmin'@'localhost';
 ```
@@ -706,6 +728,7 @@ GRANT ALL PRIVILEGES on main.spoofuser to 'newwikiadmin'@'localhost';
 You need to grant these privileges for the `main.spoofuser` table to all database users of your wiki family.
 
 Once you are done, save and exit:
+
 ```
 FLUSH PRIVILEGES;
 EXIT;
@@ -718,6 +741,7 @@ From here, you can follow the rest of the AntiSpoof extension instructions as no
 This extension allows you to put global CSS in `MediaWiki:Global.css` on your main wiki and have it apply to all wikis in your wiki family. Each wiki's `MediaWiki:Common.css` will also override `Global.css`, which is really nice. First, install the extension as you would normally install any extension.
 
 Now add the following to `LocalSettings.php`:
+
 ```
 $wgUseGlobalSiteCssJs = true;
 
@@ -733,6 +757,7 @@ $wgResourceLoaderSources['main'] = array(
 ```
 
 You may also have to set the proper database permissions on each wiki in your family:
+
 ```
 GRANT SELECT on main.page to 'newwikiadmin'@'localhost';
 ```
@@ -743,9 +768,9 @@ That's it!
 
 If you have a wiki family, you will need to keep the following in mind when updating or running maintenance scripts:
 
-* When updating, you must always update your main wiki first (the one with the shared user tables).
-* In order to do this, you can use the regular maintenance script instructions, but you must supply the `--wiki=<wikiID>` parameter to the command.
-* Once your main wiki is updated, then you can update the rest of your wikis in turn, providing their wiki ID each time.
+- When updating, you must always update your main wiki first (the one with the shared user tables).
+- In order to do this, you can use the regular maintenance script instructions, but you must supply the `--wiki=<wikiID>` parameter to the command.
+- Once your main wiki is updated, then you can update the rest of your wikis in turn, providing their wiki ID each time.
 
 ## The End
 

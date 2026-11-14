@@ -1,31 +1,62 @@
-import { defineConfig } from 'astro/config';
-
+import { defineConfig } from "astro/config";
+import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import svgr from "vite-plugin-svgr";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://adelheid.org',
-  trailingSlash: 'never',
-  scopedStyleStrategy: 'attribute',
-  redirects: {
-	'/assets/images/icons/favicons/favicon.png': {
-		status: 301,
-		destination: '/favicon.png'
+	site: "https://adelheid.org",
+	trailingSlash: "never",
+	scopedStyleStrategy: "attribute",
+	redirects: {
+		"/assets/images/icons/favicons/favicon.png": {
+			status: 301,
+			destination: "/favicon.png"
+		},
+		"/privacy-policy": {
+			status: 301,
+			destination: "/privacy"
+		},
+		"/software": {
+			status: 301,
+			destination: "/projects"
+		}
 	},
-    '/privacy-policy': {
-        status: 301,
-        destination: '/privacy'
-    },
-	'/software': {
-		status: 301,
-		destination: '/projects'
-	}
-  },
-  build: {
-    format: 'file'
-  },
-  integrations: [sitemap({
-    // Old post URLs that only redirect to /blog (see src/pages/posts/[...slug].astro)
-    filter: (page) => !new URL(page).pathname.startsWith('/posts/')
-  })]
+	build: {
+		format: "file"
+	},
+
+	// Vite configuration
+	vite: {
+		plugins: [
+			// Only `*.svg?react` imports become React components; plain `.svg` imports stay Astro's.
+			svgr({
+				svgrOptions: {
+					// Add props to SVG element
+					svgProps: {
+						role: "img"
+					},
+					// Enable ref forwarding
+					ref: true,
+					// Use named export
+					exportType: "named"
+				}
+			})
+		],
+		resolve: {
+			alias: {
+				"@": "/src"
+			}
+		}
+	},
+
+	integrations: [
+		// The React Compiler runs in Oxc (oxc-transform-react) on the client build; the server
+		// render is not compiled.
+		react({ compiler: true }),
+		sitemap({
+			// Old post URLs that only redirect to /blog (see src/pages/posts/[...slug].astro)
+			filter: (page) => !new URL(page).pathname.startsWith("/posts/")
+		})
+	]
 });

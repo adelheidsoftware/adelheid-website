@@ -1,3 +1,32 @@
 {
-  "extends": "astro/tsconfigs/strict"
+	"extends": "astro/tsconfigs/strict",
+	"include": [".astro/types.d.ts", "**/*"],
+	"exclude": ["dist", "node_modules", "public", "storybook-static"],
+	"compilerOptions": {
+		// React JSX
+		"jsx": "react-jsx",
+		"jsxImportSource": "react",
+		// Module resolution
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		// Strictness
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		// Interop
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+		// Output (Astro handles this, but good defaults)
+		"target": "ESNext",
+		"lib": ["ESNext", "DOM"],
+		"skipLibCheck": true,
+		"noEmit": true,
+		// Path aliases
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	}
 }

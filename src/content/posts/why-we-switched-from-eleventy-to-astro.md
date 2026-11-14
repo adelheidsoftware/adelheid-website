@@ -1,11 +1,11 @@
 ---
-title: 'Why We Switched From Eleventy To Astro'
+title: "Why We Switched From Eleventy To Astro"
 pubDate: 2024-02-11T17:15:00
 timeZone: "America/New_York"
 summary: "What's so great about Astro? Learn more in this blog post!"
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['meta', 'web']
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["meta", "web"]
 ---
 
 Last year, I made a [blog post](/blog/why-we-built-our-website-using-eleventy) explaining why we used Eleventy to build our website. Now we've switched over to [Astro](https://astro.build/). What does Astro offer that convinced us to switch?

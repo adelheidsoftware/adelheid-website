@@ -3,9 +3,9 @@ title: "Development Changes & Postbound! Update Delay"
 pubDate: 2025-02-01T15:15:00
 timeZone: "America/New_York"
 summary: "We talk about where we've been, where we're at, and where we're headed."
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['gamedev', 'development']
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["gamedev", "development"]
 ---
 
 In this blog post, we talk about where we've been, where we're at, and what's coming up next.
@@ -33,10 +33,11 @@ Let's explore our options.
 We have a personal preference for C-family programming languages due to our background in Java. However, we wanted to avoid languages that require you to manage your own memory. We want to focus on development, and we can always re-implement small portions of code for better performance if absolutely necessary. We also want to use a mature and well-supported language that has a bright future.
 
 We fairly quickly narrowed down the list of contenders:
-* C#
-* Java
-* Kotlin
-* Rust
+
+- C#
+- Java
+- Kotlin
+- Rust
 
 In no particular order, of course!
 
@@ -50,16 +51,16 @@ Let's see how each of the options compares in a table.
 📢 - Actively Discussed<br>
 🧪 - Experimental
 
-| Feature | GDScript | C# | Java | Kotlin | Rust
-| :- | :-: | :-: | :-: | :-: | :-:
-| Explicit Override | ❌ | ✅ | ✅ | ✅ | ❌
-| Access Modifiers | ❌ | ✅ | ✅ | ✅ | ✅
-| Static Typing | ☑️ | ✅ | ✅ | ✅ | ✅
-| Value Types | ❌<sup>1</sup> | ✅ | 🕐 | ☑️ | ✅
-| Abstract Classes | ❌ | ✅ | ✅ | ✅ | ❌
-| Interfaces | 📢<sup>2</sup> | ✅ | ✅ | ✅ | ❌
-| Traits | 📢<sup>2</sup> | ❌ | ❌ | ❌ | ✅
-| Web Exports<sup>3</sup> | ✅ | 🕐 | 🕐 | 🕐 | 🧪
+| Feature                 |    GDScript    | C#  | Java | Kotlin | Rust |
+| :---------------------- | :------------: | :-: | :--: | :----: | :--: |
+| Explicit Override       |       ❌       | ✅  |  ✅  |   ✅   |  ❌  |
+| Access Modifiers        |       ❌       | ✅  |  ✅  |   ✅   |  ✅  |
+| Static Typing           |       ☑️       | ✅  |  ✅  |   ✅   |  ✅  |
+| Value Types             | ❌<sup>1</sup> | ✅  |  🕐  |   ☑️   |  ✅  |
+| Abstract Classes        |       ❌       | ✅  |  ✅  |   ✅   |  ❌  |
+| Interfaces              | 📢<sup>2</sup> | ✅  |  ✅  |   ✅   |  ❌  |
+| Traits                  | 📢<sup>2</sup> | ❌  |  ❌  |   ❌   |  ✅  |
+| Web Exports<sup>3</sup> |       ✅       | 🕐  |  🕐  |   🕐   |  🧪  |
 
 <sup>1</sup> <small>GDScript has some built-in value types, but doesn't support the creation of your own value types.</small><br>
 <sup>2</sup> <small>GDScript would likely only add either interfaces or traits, or some combined structure, not both. At least, based on current disussion.</small><br>
@@ -80,21 +81,24 @@ That leaves us with C# and Java/Kotlin, which we'll refer to as 'JVM languages' 
 ### C# vs. JVM Languages
 
 #### Equivalencies
-* C# and JVM Languages have similar enough syntax and language features, with the medium-term outlook putting them on fairly equal ground.
-* Switching between the JVM languages and C# would be fairly easy, given how similar they are.
+
+- C# and JVM Languages have similar enough syntax and language features, with the medium-term outlook putting them on fairly equal ground.
+- Switching between the JVM languages and C# would be fairly easy, given how similar they are.
 
 #### Pro-C#
-* C# is effectively a first-party language, and it gets bundled with releases at the same time as the main Godot build.
-  * With C# going the GDExtension route at around the same time as Godot-Kotlin, this benefit is mostly minimized.
-* C# has mildly better integration with the engine and external editors.
-* C# has a much larger game development community.
-* Console releases would have fewer roadblocks using C#.
+
+- C# is effectively a first-party language, and it gets bundled with releases at the same time as the main Godot build.
+  - With C# going the GDExtension route at around the same time as Godot-Kotlin, this benefit is mostly minimized.
+- C# has mildly better integration with the engine and external editors.
+- C# has a much larger game development community.
+- Console releases would have fewer roadblocks using C#.
 
 #### Pro-JVM
-* We personally feel, for a variety of reasons, that the JVM has a much brighter future than C#, even for game development: better language planning, developing the spec out in the open, governed by a consortium of companies + the community, etc. C# is, by and large, controlled by Microsoft, despite looking very open on the surface.
-* Java and Kotlin can be used together in the same codebase.
-* The JVM community is much larger overall and has far more third party libraries.
-* The JVM runtime is more mature than the .NET Runtime, though performance is roughly equivalent. The JVM [seems to come out a bit ahead of C#](https://www.youtube.com/watch?v=c9gRhi-Aucw) in Godot specifically, though.
+
+- We personally feel, for a variety of reasons, that the JVM has a much brighter future than C#, even for game development: better language planning, developing the spec out in the open, governed by a consortium of companies + the community, etc. C# is, by and large, controlled by Microsoft, despite looking very open on the surface.
+- Java and Kotlin can be used together in the same codebase.
+- The JVM community is much larger overall and has far more third party libraries.
+- The JVM runtime is more mature than the .NET Runtime, though performance is roughly equivalent. The JVM [seems to come out a bit ahead of C#](https://www.youtube.com/watch?v=c9gRhi-Aucw) in Godot specifically, though.
 
 ### And The Winner Is...
 

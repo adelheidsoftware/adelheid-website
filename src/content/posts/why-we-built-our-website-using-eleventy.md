@@ -1,11 +1,11 @@
 ---
-title: 'Why We Built Our Website Using Eleventy'
+title: "Why We Built Our Website Using Eleventy"
 pubDate: 2023-11-25T15:30:00
 timeZone: "America/New_York"
-summary: 'Learn about why we decided to use Eleventy to build our website.'
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['meta', 'web']
+summary: "Learn about why we decided to use Eleventy to build our website."
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["meta", "web"]
 ---
 
 I am not a web developer; I usually stick to desktop, mobile, and backend development. When I started out on this journey to build a website, I had little idea of how to write HTML and CSS, and I had minimal experience working with JavaScript. I looked at quite a few web frameworks and tools in an effort to build a website, but most were too large, confusing to use, and did not give me enough control. Eventually, I discovered exactly what I had been looking for.
@@ -18,26 +18,26 @@ Let's take a look at the requirements that led me to [Eleventy](https://www.11ty
 
 The solution used must meet every single one of these requirements.
 
-* **Front-end only**. I did not need a content management system or a complex backend, and I did not want to store user information or allow user-generated content.
-* **Lightweight**. I did not want to be running lots of JavaScript on the browser, and I wanted fast page load times. I also did not want a large amount of dependencies.
-* **Responsive**. I wanted the website to look good on mobile and desktop, regardless of form factor, without having to mess around with a heavy framework or a bunch of different layouts.
-* **Git-friendly**. I wanted to be able to deploy the website directly from a git repository.
-* **Quick setup**. I wanted to get started without having to spend time learning a heavy framework.
-* **Flexible theming**. I wanted to be able to easily jump into designing the theme for the website, or easily edit an existing theme.
-* **Zero cost**. I did not want to pay recurring fees (beyond the cost for the domain) if I did not have to, and I did not want to purchase templates or themes.
-* **No proprietary lock-in**. I did not want to be locked in to a proprietary solution. Free and open source solutions are always ideal.
+- **Front-end only**. I did not need a content management system or a complex backend, and I did not want to store user information or allow user-generated content.
+- **Lightweight**. I did not want to be running lots of JavaScript on the browser, and I wanted fast page load times. I also did not want a large amount of dependencies.
+- **Responsive**. I wanted the website to look good on mobile and desktop, regardless of form factor, without having to mess around with a heavy framework or a bunch of different layouts.
+- **Git-friendly**. I wanted to be able to deploy the website directly from a git repository.
+- **Quick setup**. I wanted to get started without having to spend time learning a heavy framework.
+- **Flexible theming**. I wanted to be able to easily jump into designing the theme for the website, or easily edit an existing theme.
+- **Zero cost**. I did not want to pay recurring fees (beyond the cost for the domain) if I did not have to, and I did not want to purchase templates or themes.
+- **No proprietary lock-in**. I did not want to be locked in to a proprietary solution. Free and open source solutions are always ideal.
 
 ### Soft Requirements
 
 These are flexible requirements; it's okay if the solution used doesn't meet all of them.
 
-* It should work with [Cloudflare Pages](https://pages.cloudflare.com/).
-* No JavaScript, Python, or PHP frameworks. I am not against using JavaScript, but I do not want to spend time learning how to use complex frameworks if I do not need the benefits they provide.
-* It would be nice if I could use a language already very familiar to me, such as Kotlin or Java.
-* I would be okay with a visual editor as long as it still gave me full control over how my website looked without requiring large levels of abstraction away from the source.
-* I want to be able to write blog posts using markdown, with optional HTML, much like the GitHub markdown editor.
+- It should work with [Cloudflare Pages](https://pages.cloudflare.com/).
+- No JavaScript, Python, or PHP frameworks. I am not against using JavaScript, but I do not want to spend time learning how to use complex frameworks if I do not need the benefits they provide.
+- It would be nice if I could use a language already very familiar to me, such as Kotlin or Java.
+- I would be okay with a visual editor as long as it still gave me full control over how my website looked without requiring large levels of abstraction away from the source.
+- I want to be able to write blog posts using markdown, with optional HTML, much like the GitHub markdown editor.
 
-These requirements quickly discarded solutions such as WordPress, SquareSpace, Shopify, Wix, and most other solutions with built-in visual editors.  JavaScript frameworks such as React, Vue, and Svelte were also discarded. Still, there's lots of frameworks out there, and I didn't know about Eleventy at first.
+These requirements quickly discarded solutions such as WordPress, SquareSpace, Shopify, Wix, and most other solutions with built-in visual editors. JavaScript frameworks such as React, Vue, and Svelte were also discarded. Still, there's lots of frameworks out there, and I didn't know about Eleventy at first.
 
 Let's take a look at the solutions I did end up attempting to use before finally settling on Eleventy.
 
@@ -105,10 +105,10 @@ There are alternatives you can also look into if you want, such as [Hugo](https:
 
 This is everything we use to build our website:
 
-* Visual Studio Code (or your favorite editor of choice)
-* Eleventy with Nunjucks and Sass
-* Cloudflare Pages for hosting
-* Cloudflare Registrar for our domain
+- Visual Studio Code (or your favorite editor of choice)
+- Eleventy with Nunjucks and Sass
+- Cloudflare Pages for hosting
+- Cloudflare Registrar for our domain
 
 Nice and simple, and flexible enough to give us room to grow. The only cost associated with our stack is the wholesale domain cost, which is $10.11/yr (USD) for our domain. That's it!
 

@@ -2,10 +2,10 @@
 title: "Sharing Our Code: GDScript Utilities"
 pubDate: 2024-07-02T20:07:00
 timeZone: "America/New_York"
-summary: 'We are releasing an open-source repository filled with algorithmic goodies!'
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['gamedev', 'algorithms', 'open source']
+summary: "We are releasing an open-source repository filled with algorithmic goodies!"
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["gamedev", "algorithms", "open source"]
 ---
 
 In the course of creating a game, there are various algorithms and utilities that you might come across and want to use. However, you won't always find good example code for these things, and sometimes there's no code at all! This is particularly true for GDScript. We want to help change that.
@@ -23,8 +23,9 @@ This repository will be updated any time we create a new algorithm or code utili
 The first algorithm we have submitted to the repository is Vose's Alias Method for sampling a discrete distribution. This is useful for generating random numbers that are weighted in some way, such as for drop tables, dialogue trees, NPC AI, and more. It is an incredibly efficient (at the time of this writing, the most efficient!) algorithm for weighted random sampling that is also very easy to use.
 
 What are the benefits to this algorithm?
-* Preprocessing cost: O(n)
-* Sampling cost: O(1)
+
+- Preprocessing cost: O(n)
+- Sampling cost: O(1)
 
 Note that the preprocessing cost is a one-time cost so long as your weights do not change. This means you can generate your random distribution at start-up and sample from it in constant time. Incredible!
 

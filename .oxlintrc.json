@@ -1,0 +1,25 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"ignorePatterns": ["package-lock.json", "dist/**"],
+	"plugins": ["react", "typescript", "unicorn", "oxc", "jsx-a11y", "import"],
+	"rules": {
+		"typescript/no-explicit-any": "warn",
+		"typescript/no-non-null-assertion": "warn",
+		"typescript/switch-exhaustiveness-check": "error",
+		"import/no-cycle": "error",
+		"react/exhaustive-deps": "warn",
+		"react/no-array-index-key": "warn",
+		"no-unused-vars": "warn",
+		"jsx-a11y/control-has-associated-label": "off",
+		"typescript/triple-slash-reference": "off",
+		"no-void": "error"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.astro"],
+			"rules": {
+				"no-unused-vars": "off"
+			}
+		}
+	]
+}

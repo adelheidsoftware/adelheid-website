@@ -1,11 +1,11 @@
 ---
-title: 'Postbound! is Now Available on Steam!'
+title: "Postbound! is Now Available on Steam!"
 pubDate: 2024-07-22T08:00:00
 timeZone: "America/New_York"
-summary: 'Go grab it and let us know what you think!'
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['gamedev', 'steam', 'postbound', 'release']
+summary: "Go grab it and let us know what you think!"
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["gamedev", "steam", "postbound", "release"]
 ---
 
 Thank you to everyone who's been following along with our development journey!

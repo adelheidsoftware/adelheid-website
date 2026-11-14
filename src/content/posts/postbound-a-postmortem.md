@@ -1,11 +1,11 @@
 ---
-title: 'Postbound!: A Postmortem'
+title: "Postbound!: A Postmortem"
 pubDate: 2024-08-30T06:02:00
 timeZone: "America/New_York"
 summary: "We go over the development process and talk about what's next."
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['gamedev', 'postbound', 'development', 'postmortem']
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["gamedev", "postbound", "development", "postmortem"]
 ---
 
 In this blog post, we go over the development process from when it started in February to when it finished in July, and we additionally go over follow-up development in the weeks after release.
@@ -53,13 +53,14 @@ All things considered, we are still fundamentally happy with how everything turn
 ## Post-Release Goals
 
 We still have more we want to do with Postbound! post-release. This includes (but is not limited to):
-* Full controller support
-* Full Steamdeck support
-* Native Linux build
-* Additional 7 days of story
-* More options for the Arcade Modes
-* Additional mechanics
-* Soundtrack release
+
+- Full controller support
+- Full Steamdeck support
+- Native Linux build
+- Additional 7 days of story
+- More options for the Arcade Modes
+- Additional mechanics
+- Soundtrack release
 
 We hope to get to these in the near future.
 

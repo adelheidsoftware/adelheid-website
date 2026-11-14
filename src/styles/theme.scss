@@ -11,7 +11,7 @@
 	--color-primary-container: #ffdbc8;
 	--color-on-primary-container: #321300;
 	// Secondary
-	--color-secondary: #744F28;
+	--color-secondary: #744f28;
 	--color-on-secondary: #ffffff;
 	--color-secondary-container: #ffdcbe;
 	--color-on-secondary-container: #2c1600;
@@ -22,12 +22,12 @@
 	--color-on-tertiary-container: #410006;
 	// Error
 	--color-error: #ba1a1a;
-	--color-error-variant: #FF3A3A;
+	--color-error-variant: #ff3a3a;
 	--color-on-error: #ffffff;
 	--color-error-container: #ffdad6;
 	--color-on-error-container: #410002;
 	// Background
-	--color-background: #E0DBE3; // hsl(278deg, 12%, 87%)
+	--color-background: #e0dbe3; // hsl(278deg, 12%, 87%)
 	--color-on-background: #161913;
 	// Surface
 	--color-surface: #fffbff;
@@ -39,23 +39,22 @@
 	--color-outline: #85746b;
 	// Background color when hovering over some elements
 	--color-hover-background: #00000026;
-	--color-hover-post: #C8C3CDB3;
+	--color-hover-post: #c8c3cdb3;
 
 	// Shadows
 	// Surface shadow uses background color with lightness set to 60%
-	--shadow-surface:	0 1px 1px hsla(278deg, 12%, 60%, 0.04),
-						0 2px 2px hsla(278deg, 12%, 60%, 0.06),
-						0 4px 4px hsla(278deg, 12%, 60%, 0.08);
-	
-	--shadow-surface-hover:	0 1px 1px hsla(278deg, 12%, 60%, 0.16),
-							0 2px 2px hsla(278deg, 12%, 60%, 0.18),
-							0 4px 4px hsla(278deg, 12%, 60%, 0.20);
+	--shadow-surface:
+		0 1px 1px hsla(278deg, 12%, 60%, 0.04), 0 2px 2px hsla(278deg, 12%, 60%, 0.06),
+		0 4px 4px hsla(278deg, 12%, 60%, 0.08);
 
+	--shadow-surface-hover:
+		0 1px 1px hsla(278deg, 12%, 60%, 0.16), 0 2px 2px hsla(278deg, 12%, 60%, 0.18),
+		0 4px 4px hsla(278deg, 12%, 60%, 0.2);
 }
 
 @mixin dark-theme-base {
 	@include common-base;
-	
+
 	// Primary
 	--color-primary: #ffb68a;
 	--color-on-primary: #522300;
@@ -79,7 +78,7 @@
 	--color-on-error-container: #ffdad6;
 	// Background
 	--color-background: #161913; // hsl(90, 14%, 9%)
-	--color-on-background: #E0DBE3;
+	--color-on-background: #e0dbe3;
 	// Surface
 	--color-surface: #201a17;
 	--color-on-surface: #ece0da;
@@ -89,18 +88,16 @@
 	// Outline
 	--color-outline: #9f8d84;
 	// Background color when hovering over some elements
-	--color-hover-background: #FFFFFF26;
-	--color-hover-post: #282D23B3;
+	--color-hover-background: #ffffff26;
+	--color-hover-post: #282d23b3;
 
 	// Shadows
 	// Surface shadow uses background color with lightness set to 30%
-	--shadow-surface:	0 1px 1px hsla(90deg, 14%, 30%, 0.04),
-						0 2px 2px hsla(90deg, 14%, 30%, 0.06),
-						0 4px 4px hsla(90deg, 14%, 30%, 0.08);
-	
-	--shadow-surface-hover:	0 1px 1px hsla(90deg, 14%, 30%, 0.16),
-							0 2px 2px hsla(90deg, 14%, 30%, 0.18),
-							0 4px 4px hsla(90deg, 14%, 30%, 0.20);
+	--shadow-surface:
+		0 1px 1px hsla(90deg, 14%, 30%, 0.04), 0 2px 2px hsla(90deg, 14%, 30%, 0.06), 0 4px 4px hsla(90deg, 14%, 30%, 0.08);
+
+	--shadow-surface-hover:
+		0 1px 1px hsla(90deg, 14%, 30%, 0.16), 0 2px 2px hsla(90deg, 14%, 30%, 0.18), 0 4px 4px hsla(90deg, 14%, 30%, 0.2);
 }
 
 // Note: 'on' colors are usually text, but can be symbols or other things as well.
@@ -183,20 +180,22 @@
 	}
 }
 
-:root { // Base Light Theme as the default
+:root {
+	// Base Light Theme as the default
 	@include light-theme-base;
 }
 
 @media (prefers-color-scheme: dark) {
-	:root { // Base Dark Theme as the default
+	:root {
+		// Base Dark Theme as the default
 		@include dark-theme-base;
 	}
 }
 
-html[data-theme='light'] {
+html[data-theme="light"] {
 	@include light-theme;
 }
 
-html[data-theme='dark'] {
+html[data-theme="dark"] {
 	@include dark-theme;
 }

@@ -3,9 +3,9 @@ title: "Adelkrieg Dev Blog: A Backend Architecture Deep Dive"
 pubDate: 2026-02-28T22:00:00
 timeZone: "America/New_York"
 summary: "A look at the engine powering Adelkrieg, from handling concurrent lobbies and social features to our modular, event-driven game core."
-author: 'Aaron Yoder'
-authorTitle: ''
-tags: ['gamedev', 'development', 'adelkrieg', 'backend']
+author: "Aaron Yoder"
+authorTitle: ""
+tags: ["gamedev", "development", "adelkrieg", "backend"]
 ---
 
 # Adelkrieg's Backend Architecture
@@ -14,7 +14,7 @@ The backend is at the heart of what makes Adelkrieg work. Over the past year and
 
 Rather than rushing to get something out right away, we took our time to build a solid foundation that we can rely on as we continue to develop the game. For anyone familiar with the previous iteration played via Discord, you'll know that it was a bit of a mess, and more than once we lost user data. For Adelkrieg, that is completely unacceptable, and we want to do right by our community, even if it means taking a little extra time up front.
 
-To that end, we've carefully separated our backend into distinct modules and services. Today we're going to dive into how these systems are structured, without getting *too* bogged down in the code, and explore why we built things the way we did.
+To that end, we've carefully separated our backend into distinct modules and services. Today we're going to dive into how these systems are structured, without getting _too_ bogged down in the code, and explore why we built things the way we did.
 
 ## The Lobby System
 
@@ -53,9 +53,10 @@ Why is this useful? Because instead of storing saves, we can store all of the ev
 The architecture of Adelkrieg's core gameplay experience is constructed of modules, generally split into standalone features: `CoreModule`, `AllianceModule`, etc. Modules define the overall structure and rules for a given feature.
 
 Each module contains three major aspects:
-* Policies
-* Strategies
-* Cascade handlers
+
+- Policies
+- Strategies
+- Cascade handlers
 
 Not all modules implement all three, but they exist for specific purposes.
 
@@ -83,23 +84,24 @@ This architecture allows us to give you the power to create your own modes by gr
 - **Post-Game Replays**: Because we have a historical ledger of every single action that occurred, we can build end-of-game timelapses. Players will eventually be able to watch a fast-forwarded replay of the entire world map shifting colors and borders over the course of the match.
 - **Client Synchronization**: We don't need to send the entire massive game to everyone's browser 60 times a second. We just send the small events ("Player red attacked territory 5 and won"), and the players' browsers compute the exact same logic as the server to stay perfectly in sync.
 
-***
+---
 
 ## Early Access Roadmap
 
 So, given all of this, what's left to do before Early Access? The back-end is pretty much feature-complete. Most of the work left is with the front-end website. Here's a list:
 
-* Integrate the full lobby flow into the front-end
-* Integrate the full game flow into the front-end
-* Integrate the map browsing experience into the front-end
-* Improve profile customizability on the front-end (avatars, profile banners)
-* Integrate moderation/admin tooling into the front-end
+- Integrate the full lobby flow into the front-end
+- Integrate the full game flow into the front-end
+- Integrate the map browsing experience into the front-end
+- Improve profile customizability on the front-end (avatars, profile banners)
+- Integrate moderation/admin tooling into the front-end
 
 There are a few other things that may come before Early Access, but may be pushed until later in Early Access:
-* Integrate the map submission system into the front-end
-* In-browser map editor
-* Map, lobby, and user search
-* Leaderboards and ranks (using OpenSkill)
+
+- Integrate the map submission system into the front-end
+- In-browser map editor
+- Map, lobby, and user search
+- Leaderboards and ranks (using OpenSkill)
 
 While we don't yet have a specific date for Early Access release, we can assure you that it's going to release in **2026**! The website will initially be invite-only, with existing members able to generate and send out invites to their friends. We will eventually open it up to everyone and remove the invite system, but we believe an Early Access invite system is the healthiest way to grow the game while remaining sustainable.
 

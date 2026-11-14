@@ -28,3 +28,7 @@ Thumbs.db
 .vscode
 .env
 .cache
+
+# storybook
+storybook-static/
+*storybook.log
