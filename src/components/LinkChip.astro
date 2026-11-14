@@ -22,7 +22,7 @@ hoverForegroundColor = 'var(--color-tertiary)' } = Astro.props;
 <style lang="scss" define:vars={{ backgroundColor, foregroundColor, hoverBackgroundColor, hoverForegroundColor }}>
 .chip {
 	border: none;
-	border-radius: calc(infinity * 1px);
+	border-radius: var(--radius-md);
 
 	height: 32px;
 

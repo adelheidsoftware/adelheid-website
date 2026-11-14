@@ -163,15 +163,10 @@ a:visited {
 	text-decoration: none;
 }
 
-// Hovering over link
-a:hover {
-	color: var(--color-tertiary);
-	text-decoration: underline;
-}
-
-// Link is selected/clicked down on
+// Hovering over link, or link is selected/clicked down on
+a:hover,
 a:active {
-	color: var(--color-secondary);
+	color: var(--sys-color-link-hover);
 	text-decoration: underline;
 }
 

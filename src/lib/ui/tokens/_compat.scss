@@ -1,0 +1,167 @@
+// ============================================================================
+// COMPATIBILITY ALIASES: Maps the --color-* token names to system tokens
+// This layer exists so the pages and components written against --color-*
+// continue to work. New code should use --sys-color-* tokens.
+// ============================================================================
+
+@mixin compat-aliases-light {
+	// -------------------------------------------------------------------------
+	// Legacy --color-* aliases → --sys-color-*
+	// -------------------------------------------------------------------------
+
+	// Primary
+	--color-primary: var(--sys-color-primary);
+	--color-on-primary: var(--sys-color-on-primary);
+	--color-primary-container: var(--sys-color-primary-container);
+	--color-on-primary-container: var(--sys-color-on-primary-container);
+
+	// Secondary
+	--color-secondary: var(--sys-color-secondary);
+	--color-on-secondary: var(--sys-color-on-secondary);
+	--color-secondary-container: var(--sys-color-secondary-container);
+	--color-on-secondary-container: var(--sys-color-on-secondary-container);
+
+	// Tertiary
+	--color-tertiary: var(--sys-color-tertiary);
+	--color-on-tertiary: var(--sys-color-on-tertiary);
+	--color-tertiary-container: var(--sys-color-tertiary-container);
+	--color-on-tertiary-container: var(--sys-color-on-tertiary-container);
+
+	// Error
+	--color-error: var(--sys-color-error);
+	--color-error-variant: #ff3a3a;
+	--color-on-error: var(--sys-color-on-error);
+	--color-error-container: var(--sys-color-error-container);
+	--color-on-error-container: var(--sys-color-on-error-container);
+
+	// Success
+	--color-success: var(--sys-color-success);
+	--color-on-success: var(--sys-color-on-success);
+	--color-success-container: var(--sys-color-success-container);
+
+	// Background
+	--color-background: var(--sys-color-background);
+	--color-on-background: var(--sys-color-on-background);
+
+	// Surface
+	--color-surface: var(--sys-color-surface);
+	--color-on-surface: var(--sys-color-on-surface);
+	--color-surface-variant: var(--sys-color-surface-variant);
+	--color-on-surface-variant: var(--sys-color-on-surface-variant);
+
+	// Outline
+	--color-outline: var(--sys-color-outline);
+
+	// Unique legacy tokens (no modern equivalent)
+	--color-hover-background: #00000026; // Background color when hovering over some elements
+	--color-hover-post: #c8c3cdb3;
+	--color-primary-rgb: 150, 73, 10;
+	--color-background-rgb: 224, 219, 227;
+	--color-surface-rgb: 255, 251, 255;
+
+	// -------------------------------------------------------------------------
+	// Semantic aliases (legacy shorthand names)
+	// -------------------------------------------------------------------------
+	--bg-page: var(--sys-color-background);
+	--bg-page-rgb: var(--color-background-rgb);
+	--bg-surface: var(--sys-color-surface);
+	--bg-surface-rgb: var(--color-surface-rgb);
+	--bg-surface-hover: var(--sys-color-surface-variant);
+	--text-primary: var(--sys-color-on-background);
+	--text-secondary: var(--sys-color-on-surface-variant);
+	--text-tertiary: var(--sys-color-outline);
+	--border-color: var(--sys-color-outline);
+	--accent-primary: var(--sys-color-primary);
+	--accent-hover: var(--sys-color-primary-container);
+	--accent-text: var(--sys-color-on-primary);
+	--link-primary: var(--sys-color-on-surface);
+	--link-hover: var(--sys-color-primary);
+
+	// Shadow aliases
+	--shadow-sm: var(--sys-elevation-1);
+	--shadow-md: var(--sys-elevation-2);
+	--shadow-lg: var(--sys-elevation-3);
+	--shadow-surface: var(--sys-elevation-1);
+	--shadow-surface-hover: var(--sys-elevation-2);
+}
+
+@mixin compat-aliases-dark {
+	// -------------------------------------------------------------------------
+	// Legacy --color-* aliases → --sys-color-*
+	// -------------------------------------------------------------------------
+
+	// Primary
+	--color-primary: var(--sys-color-primary);
+	--color-on-primary: var(--sys-color-on-primary);
+	--color-primary-container: var(--sys-color-primary-container);
+	--color-on-primary-container: var(--sys-color-on-primary-container);
+
+	// Secondary
+	--color-secondary: var(--sys-color-secondary);
+	--color-on-secondary: var(--sys-color-on-secondary);
+	--color-secondary-container: var(--sys-color-secondary-container);
+	--color-on-secondary-container: var(--sys-color-on-secondary-container);
+
+	// Tertiary
+	--color-tertiary: var(--sys-color-tertiary);
+	--color-on-tertiary: var(--sys-color-on-tertiary);
+	--color-tertiary-container: var(--sys-color-tertiary-container);
+	--color-on-tertiary-container: var(--sys-color-on-tertiary-container);
+
+	// Error
+	--color-error: var(--sys-color-error);
+	--color-error-variant: #ff5757;
+	--color-on-error: var(--sys-color-on-error);
+	--color-error-container: var(--sys-color-error-container);
+	--color-on-error-container: var(--sys-color-on-error-container);
+
+	// Success
+	--color-success: var(--sys-color-success);
+	--color-on-success: var(--sys-color-on-success);
+	--color-success-container: var(--sys-color-success-container);
+
+	// Background
+	--color-background: var(--sys-color-background);
+	--color-on-background: var(--sys-color-on-background);
+
+	// Surface
+	--color-surface: var(--sys-color-surface);
+	--color-on-surface: var(--sys-color-on-surface);
+	--color-surface-variant: var(--sys-color-surface-variant);
+	--color-on-surface-variant: var(--sys-color-on-surface-variant);
+
+	// Outline
+	--color-outline: var(--sys-color-outline);
+
+	// Unique legacy tokens (no modern equivalent)
+	--color-hover-background: #ffffff26; // Background color when hovering over some elements
+	--color-hover-post: #282d23b3;
+	--color-primary-rgb: 255, 182, 138;
+	--color-background-rgb: 22, 25, 19;
+	--color-surface-rgb: 32, 26, 23;
+
+	// -------------------------------------------------------------------------
+	// Semantic aliases (legacy shorthand names)
+	// -------------------------------------------------------------------------
+	--bg-page: var(--sys-color-background);
+	--bg-page-rgb: var(--color-background-rgb);
+	--bg-surface: var(--sys-color-surface);
+	--bg-surface-rgb: var(--color-surface-rgb);
+	--bg-surface-hover: var(--sys-color-surface-variant);
+	--text-primary: var(--sys-color-on-background);
+	--text-secondary: var(--sys-color-on-surface-variant);
+	--text-tertiary: var(--sys-color-outline);
+	--border-color: var(--sys-color-outline);
+	--accent-primary: var(--sys-color-primary);
+	--accent-hover: var(--sys-color-primary-container);
+	--accent-text: var(--sys-color-on-primary);
+	--link-primary: var(--sys-color-on-surface);
+	--link-hover: var(--sys-color-primary);
+
+	// Shadow aliases
+	--shadow-sm: var(--sys-elevation-1);
+	--shadow-md: var(--sys-elevation-2);
+	--shadow-lg: var(--sys-elevation-3);
+	--shadow-surface: var(--sys-elevation-1);
+	--shadow-surface-hover: var(--sys-elevation-2);
+}

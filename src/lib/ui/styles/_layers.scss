@@ -1,0 +1,8 @@
+// The cascade layers every stylesheet in the site agrees on, lowest precedence first. A page's
+// stylesheets arrive in an order the bundler picks, so precedence between the design tokens, the
+// design system and the page styles comes from this layer order instead: base < ui.atoms <
+// ui.molecules < ui.organisms < unlayered site styles, whatever the load order.
+//
+// Every layered sheet `@use`s this file so the order is declared before the sheet's first
+// `@layer` block, no matter which sheet the browser sees first.
+@layer base, ui.atoms, ui.molecules, ui.organisms;

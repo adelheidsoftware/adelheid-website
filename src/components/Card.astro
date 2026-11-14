@@ -24,7 +24,7 @@ const { href, title, body } = Astro.props;
 	list-style: none;
 	display: flex;
 	margin: 8px;
-	border-radius: 12px;
+	border-radius: var(--radius-lg);
 	background: var(--color-surface-variant);
 	color: var(--color-on-surface-variant);
 
@@ -51,7 +51,7 @@ const { href, title, body } = Astro.props;
 	text-decoration: none;
 	line-height: 1.4;
 	padding: calc(1.5rem - 1px);
-	border-radius: 8px;
+	border-radius: var(--radius-md);
 	color: white;
 	opacity: 0.8;
 }

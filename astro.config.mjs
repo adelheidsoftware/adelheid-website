@@ -43,6 +43,14 @@ export default defineConfig({
 				}
 			})
 		],
+		css: {
+			preprocessorOptions: {
+				scss: {
+					// Allow imports like @use 'ui/tokens' from anywhere
+					loadPaths: ["./src/lib"]
+				}
+			}
+		},
 		resolve: {
 			alias: {
 				"@": "/src"

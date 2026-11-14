@@ -1,0 +1,121 @@
+// ============================================================================
+// THEME INDEX: Applies tokens based on data-theme attribute
+// ============================================================================
+
+@use "ui/tokens" as tokens;
+@use "ui/styles/layers";
+
+@layer base {
+	// Utility tokens (always available, theme-independent)
+	:root {
+		// Spacing scale
+		--space-0: 0;
+		--space-1: 4px;
+		--space-2: 8px;
+		--space-3: 12px;
+		--space-4: 16px;
+		--space-5: 20px;
+		--space-6: 24px;
+		--space-8: 32px;
+		--space-10: 40px;
+		--space-12: 48px;
+		--space-16: 64px;
+
+		// -------------------------------------------------------------------------
+		// Typography System
+		// -------------------------------------------------------------------------
+
+		// Font families
+		--font-sans: #{tokens.$ref-font-sans};
+		--font-mono: #{tokens.$ref-font-mono};
+
+		// Type scale (MD3-inspired semantic roles)
+		--text-display: 3rem; // 48px - hero, large displays
+		--text-headline: 2.25rem; // 36px - page headlines
+		--text-title-lg: 1.5rem; // 24px - section titles
+		--text-title-md: 1.25rem; // 20px - card titles
+		--text-title-sm: 1.125rem; // 18px - subsection titles
+		--text-body-lg: 1rem; // 16px - body default
+		--text-body-md: 0.875rem; // 14px - body small
+		--text-body-sm: 0.8125rem; // 13px - compact body
+		--text-label-lg: 0.875rem; // 14px - form labels
+		--text-label-md: 0.8125rem; // 13px - button text
+		--text-label-sm: 0.75rem; // 12px - small labels
+		--text-caption: 0.75rem; // 12px - captions, helper text
+		--text-helper: 0.75rem; // 12px - form helper/error text
+
+		// Font weights
+		--font-weight-regular: 400;
+		--font-weight-medium: 500;
+		--font-weight-semibold: 600;
+		--font-weight-bold: 700;
+
+		// Line heights
+		--line-height-tight: 1.25;
+		--line-height-normal: 1.5;
+		--line-height-relaxed: 1.75;
+
+		// Letter spacing
+		--letter-spacing-tight: -0.025em;
+		--letter-spacing-normal: 0;
+		--letter-spacing-wide: 0.025em;
+
+		// -------------------------------------------------------------------------
+		// Border radius
+		// -------------------------------------------------------------------------
+		--radius-none: 0;
+		--radius-sm: 4px;
+		--radius-md: 8px;
+		--radius-lg: 16px;
+		--radius-xl: 24px;
+		--radius-full: 9999px;
+
+		// Z-index scale
+		--z-dropdown: 1000;
+		--z-sticky: 1020;
+		--z-fixed: 1030;
+		--z-modal-backdrop: 1040;
+		--z-modal: 1050;
+		--z-popover: 1060;
+		--z-tooltip: 1070;
+		--z-toast: 1080;
+
+		// Transition durations
+		--duration-fast: 150ms;
+		--duration-normal: 200ms;
+		--duration-slow: 300ms;
+
+		// Easing functions
+		--ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+		--ease-in: cubic-bezier(0.4, 0, 1, 1);
+		--ease-out: cubic-bezier(0, 0, 0.2, 1);
+		--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+		// Overshoots its target and springs back; for small playful moves.
+		--ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	// Default: apply light theme with OS preference detection
+	:root {
+		@include tokens.sys-tokens-light;
+		@include tokens.compat-aliases-light;
+	}
+
+	// OS dark mode preference
+	@media (prefers-color-scheme: dark) {
+		:root {
+			@include tokens.sys-tokens-dark;
+			@include tokens.compat-aliases-dark;
+		}
+	}
+
+	// Explicit theme override via data attribute
+	html[data-theme="light"] {
+		@include tokens.sys-tokens-light;
+		@include tokens.compat-aliases-light;
+	}
+
+	html[data-theme="dark"] {
+		@include tokens.sys-tokens-dark;
+		@include tokens.compat-aliases-dark;
+	}
+}

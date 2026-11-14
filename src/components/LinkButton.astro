@@ -15,7 +15,7 @@ const { href, label } = Astro.props;
 .button {
 	border: none;
 	display: inline-block;
-	border-radius: 24px;
+	border-radius: var(--radius-md);
 	padding: 0.5rem 2rem;
 
 	background: var(--color-on-surface-variant);
@@ -39,7 +39,7 @@ const { href, label } = Astro.props;
 }
 
 a {
-	border-radius: 24px;
+	border-radius: var(--radius-md);
 	text-decoration: none;
 
 	color: var(--color-surface);

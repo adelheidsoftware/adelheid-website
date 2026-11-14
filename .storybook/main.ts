@@ -4,8 +4,8 @@ import { mergeConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 
 // Storybook builds with its own Vite config, so the pieces of astro.config.mjs the components
-// rely on are mirrored here: the svgr plugin (same options) and the `@/` alias. Keep the two in
-// sync with astro.config.mjs.
+// rely on are mirrored here: the svgr plugin (same options), the `ui/...` SCSS loadPath, and
+// the `@/` alias. Keep the three in sync with astro.config.mjs.
 const config: StorybookConfig = {
 	stories: ["../src/**/*.stories.tsx"],
 	addons: ["@storybook/addon-docs", "@storybook/addon-themes"],
@@ -30,6 +30,13 @@ const config: StorybookConfig = {
 					}
 				})
 			],
+			css: {
+				preprocessorOptions: {
+					scss: {
+						loadPaths: [fileURLToPath(new URL("../src/lib", import.meta.url))]
+					}
+				}
+			},
 			resolve: {
 				alias: {
 					"@": fileURLToPath(new URL("../src", import.meta.url))
