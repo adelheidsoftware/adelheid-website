@@ -18,8 +18,9 @@ const { href, label } = Astro.props;
 	border-radius: var(--radius-md);
 	padding: 0.5rem 2rem;
 
-	background: var(--color-on-surface-variant);
-	color: var(--color-surface);
+	background: var(--sys-color-primary);
+	color: var(--sys-color-on-primary);
+	box-shadow: var(--sys-elevation-1);
 
 	text-transform: uppercase;
 	text-decoration: none;
@@ -30,8 +31,8 @@ const { href, label } = Astro.props;
 	transition: all 0.5s;
 
 	&:hover {
-		background: var(--color-tertiary) !important;
-		color: var(--color-on-tertiary) !important;
+		filter: brightness(1.1);
+		box-shadow: var(--sys-elevation-2);
 		text-decoration: none;
 		cursor: pointer;
 	}
@@ -42,12 +43,12 @@ a {
 	border-radius: var(--radius-md);
 	text-decoration: none;
 
-	color: var(--color-surface);
+	color: var(--sys-color-on-primary);
 
 	transition: all 0.5s;
 
 	&:link, &:visited, &:hover, &:active {
-		color: var(--color-surface);
+		color: var(--sys-color-on-primary);
 		text-decoration: none;
 	}
 

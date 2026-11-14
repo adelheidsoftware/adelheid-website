@@ -12,7 +12,7 @@ html[data-theme="light"] {
 	.theme-symbol {
 		.moon {
 			display: inline-block;
-			color: var(--color-on-surface-variant);
+			color: var(--sys-color-on-secondary-container);
 		}
 
 		.moon-hovered {
@@ -35,7 +35,7 @@ html[data-theme="light"] {
 
 		.moon-hovered {
 			display: inline-block;
-			color: var(--color-on-surface-variant);
+			color: var(--sys-color-on-secondary-container);
 		}
 	}
 
@@ -57,7 +57,7 @@ html[data-theme="dark"] {
 
 		.sun {
 			display: inline-block;
-			color: var(--color-on-surface-variant);
+			color: var(--sys-color-on-secondary-container);
 		}
 
 		.sun-hovered {
@@ -72,7 +72,7 @@ html[data-theme="dark"] {
 
 		.sun-hovered {
 			display: inline-block;
-			color: var(--color-on-surface-variant);
+			color: var(--sys-color-on-secondary-container);
 		}
 	}
 

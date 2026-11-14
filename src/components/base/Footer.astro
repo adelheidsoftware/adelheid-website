@@ -6,6 +6,8 @@ import svgLogo from '../../assets/svg/logo.svg';
 
 import company from '../../data/company.json';
 import social from '../../data/social.json';
+
+const year = new Date().getFullYear(); // The year the site was built
 ---
 <footer>
 	<div class="footer-container">
@@ -63,7 +65,7 @@ import social from '../../data/social.json';
 					<img src={svgLogo.src} alt=`${company.name} Logo` class="logo roundable" aria-hidden="true"/>
 				</a>
 
-				<small class="copyright-statement">&copy; 2023 {company.legalName}</small>
+				<small class="copyright-statement">&copy; 2023-{year} <span class="company-name">{company.legalName}</span> All rights reserved.</small>
 
 				<ThemeToggle />
 			</div>
@@ -75,8 +77,9 @@ import social from '../../data/social.json';
 
 
 footer {
-	background-color: var(--color-background);
-	color: var(--color-on-background);
+	background-color: var(--sys-color-surface);
+	color: var(--sys-color-on-background);
+	border-top: 1px solid var(--sys-color-outline);
 
 	transition: all 0.5s;
 
@@ -103,12 +106,28 @@ footer {
 
 		.section-title {
 			margin-bottom: 20px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
 		}
 
 		.section-item {
 			font-size: 1rem;
 			display: block;
 			margin-top: 8px;
+		}
+
+		// The warm surface ink at rest, taking the primary color on hover
+		a.section-item {
+			&:link,
+			&:visited {
+				color: var(--sys-color-on-surface);
+			}
+
+			&:hover,
+			&:active {
+				color: var(--sys-color-primary);
+			}
 		}
 	}
 
@@ -169,14 +188,15 @@ footer {
 			transition: 200ms ease-out;
 
 			svg {
-				color: var(--color-on-background) !important;
+				color: var(--sys-color-on-background) !important;
+				transition: color 0.2s ease;
 
 				width: 32px;
 				height: 32px;
 			}
 
 			svg:hover {
-				color: var(--color-tertiary) !important;
+				color: var(--sys-color-primary) !important;
 			}
 		}
 
@@ -205,9 +225,10 @@ footer {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
+			gap: 1rem; // Keeps the copyright line off the logo and toggle when it wraps on narrow screens
 
 			.brand-link {
-				flex-grow: 1;
+				flex: 1 0 48px; // Grows to balance the row, but never shrinks below the logo's width
 				text-align: left;
 				user-select: none;
 
@@ -221,6 +242,11 @@ footer {
 				flex-grow: 1;
 				align-self: center;
 				font-size: 1rem;
+				color: var(--sys-color-outline); // Muted, so the company name stands out
+
+				.company-name {
+					color: var(--sys-color-on-surface);
+				}
 			}
 		}
 	}

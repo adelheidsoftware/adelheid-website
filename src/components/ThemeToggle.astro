@@ -15,14 +15,14 @@ import '../styles/effects/circle-hover-effect.scss';
 
 <style lang="scss">
 .theme-toggle {
-	background-color: transparent;
-	background: transparent;
+	background: var(--sys-color-secondary-container);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border: 1px solid var(--color-outline);
+	border: none;
 	width: 48px;
 	height: 48px;
+	flex-shrink: 0; // Stay round when a neighbor in a flex row needs the space
 
 	// Holding the button resets the theme, so stop touch devices from selecting or scrolling instead
 	user-select: none;
@@ -51,8 +51,8 @@ import '../styles/effects/circle-hover-effect.scss';
 	padding: 0.75rem 1.5rem;
 
 	border-radius: var(--radius-md);
-	background-color: var(--color-on-background);
-	color: var(--color-background);
+	background-color: var(--sys-color-inverse-surface);
+	color: var(--sys-color-inverse-on-surface);
 	box-shadow: var(--sys-elevation-3);
 	font-size: 1rem;
 	font-weight: 600;

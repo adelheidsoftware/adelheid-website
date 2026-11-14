@@ -11,9 +11,9 @@ interface Props {
 
 const { href, title, body,
 backgroundColor = 'transparent',
-foregroundColor = 'var(--color-on-background)',
-hoverBackgroundColor = 'var(--color-hover-post)',
-hoverForegroundColor = 'var(--color-on-tertiary-container)' } = Astro.props;
+foregroundColor = 'var(--sys-color-on-background)',
+hoverBackgroundColor = 'var(--sys-color-surface-container)',
+hoverForegroundColor = 'var(--sys-color-on-background)' } = Astro.props;
 ---
 <li class="link-card">
 	<a href={href}>

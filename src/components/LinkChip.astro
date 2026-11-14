@@ -9,10 +9,11 @@ interface Props {
 }
 
 const { href, label,
-backgroundColor = 'var(--color-surface)',
-foregroundColor = 'var(--color-primary)',
-hoverBackgroundColor = 'var(--color-tertiary-container)',
-hoverForegroundColor = 'var(--color-tertiary)' } = Astro.props;
+backgroundColor = 'var(--sys-color-primary-container)',
+foregroundColor = 'var(--sys-color-on-primary-container)',
+// The resting colors blended a step toward the text color, so hovering deepens the same tone
+hoverBackgroundColor = 'color-mix(in srgb, var(--sys-color-primary-container), var(--sys-color-on-primary-container) 12%)',
+hoverForegroundColor = 'var(--sys-color-on-primary-container)' } = Astro.props;
 ---
 
 <a href={href}>
@@ -37,7 +38,6 @@ hoverForegroundColor = 'var(--color-tertiary)' } = Astro.props;
 	padding: 8px 16px;
 	gap: 8px;
 	box-sizing: border-box;
-	box-shadow: var(--shadow-surface);
 	cursor: pointer;
 	text-align: start;
 	text-decoration: none;
@@ -45,7 +45,7 @@ hoverForegroundColor = 'var(--color-tertiary)' } = Astro.props;
 	font-size: var(--font-size-text);
 	font-weight: 600;
 
-	transition: box-shadow 0.2s ease-in-out 0s;
+	transition: background-color 0.2s ease-in-out 0s;
 
 	background-color: var(--backgroundColor);
 	color: var(--foregroundColor);
@@ -54,7 +54,6 @@ hoverForegroundColor = 'var(--color-tertiary)' } = Astro.props;
 		cursor: pointer;
 		background-color: var(--hoverBackgroundColor);
 		color: var(--hoverForegroundColor);
-		box-shadow: var(--shadow-surface-hover);
 	}
 }
 

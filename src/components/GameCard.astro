@@ -41,11 +41,15 @@ const { href, title, body, image = missingImage } = Astro.props;
 	border-radius: var(--radius-lg);
 
 	margin: 8px;
-	background-color: var(--color-surface-variant);
-	color: var(--color-on-surface-variant);
+	background-color: var(--sys-color-surface);
+	color: var(--sys-color-on-background);
+	border: 1px solid var(--sys-color-outline-variant);
+	box-shadow: var(--sys-elevation-1);
+	transition: box-shadow 0.2s ease;
 
 	&:hover {
 		cursor: pointer;
+		box-shadow: var(--sys-elevation-3);
 
 		.capsule-image {
 			transform: scale(1.08);
@@ -79,7 +83,7 @@ const { href, title, body, image = missingImage } = Astro.props;
 }
 
 .info-container {
-	margin: 2px 8px;
+	margin: 2px 7px; // 8px less the card's 1px border, so the text wraps where it did without one
 	flex-grow: 1;
 
 	h3 {
@@ -102,7 +106,7 @@ const { href, title, body, image = missingImage } = Astro.props;
 
 			margin-top: 0.15rem;
 			
-			background: var(--color-on-tertiary-container);
+			background: var(--sys-color-primary);
 			top: 85%;
 			left: 0;
 
@@ -119,7 +123,7 @@ const { href, title, body, image = missingImage } = Astro.props;
 		margin: 0;
 		padding: 0;
 		font-size: 0.8rem !important;
-		color: var(--color-on-tertiary-container);
+		color: var(--sys-color-on-surface-variant);
 	}
 }
 
