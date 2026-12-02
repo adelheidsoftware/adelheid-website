@@ -60,8 +60,13 @@ AVIF takes quite a few more:
 - The [AV1 Image File Format](https://aomediacodec.github.io/av1-avif/) specification, which defines AVIF itself.
 - The [AV1 Bitstream & Decoding Process Specification](https://aomediacodec.github.io/av1-spec/av1-spec.pdf), which defines how AV1 is decoded. This is by far the largest of the bunch.
 - The [AV1 Codec ISO Media File Format Binding](https://aomediacodec.github.io/av1-isobmff/), which defines how AV1 is stored inside of a file.
-- ISO/IEC 14496-12 (the ISO Base Media File Format) and ISO/IEC 23008-12 (HEIF), which define the container that AVIF is built on.
+- ISO/IEC 14496-12 (the ISO Base Media File Format), which defines the boxes that every AVIF file is made of.
+- ISO/IEC 23008-12 (HEIF) and its two amendments, which define how images are stored in those boxes. This covers things like grids, rotation and mirroring, transparency, metadata, and image sequences.
+- ISO/IEC 23000-22 (MIAF) and its amendment, which is the format that AVIF is a profile of. It sets the rules for what a file is allowed to contain and how a reader should interpret it.
+- ISO 21496-1, which defines gain maps. These let a single image be shown properly on both standard and HDR displays. We read the base image today, but we don't apply gain maps yet.
+- ISO 22028-5, which covers HDR and wide color gamut still images, including the default way to bring an HDR image down to standard range.
 - [ITU-T H.273](https://www.itu.int/rec/T-REC-H.273), which defines how a file describes its colors.
+- [ITU-R BT.2100](https://www.itu.int/rec/R-REC-BT.2100) and a handful of related ITU-R documents, which cover HDR and tone mapping, along with the [ICC specification](https://www.color.org/icc_specs2/), which defines color profiles.
 
 Here's the fun part: both of these formats are really video formats in disguise. A lossy WebP image is a single frame of VP8 video, and an AVIF image is essentially a frame of AV1 video wrapped up in a container. This means that in order to read an AVIF image, you need a full AV1 decoder. So, in order to let people upload profile pictures, we ended up needing to write an entire video decoder. There's that rabbit hole we mentioned!
 
