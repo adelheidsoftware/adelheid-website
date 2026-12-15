@@ -5,11 +5,10 @@ import VideoGameStructuredData from '../../components/structured-data/VideoGameS
 
 import postboundImage from '../../assets/images/games/postbound/capsule.png';
 
-import company from '../../data/company.json';
 import postbound from '../../data/games/postbound.json';
 ---
 
-<PageLayout title='Postbound!' description=`A game developed by ${company.name}.`>
+<PageLayout title='Postbound!' description=`${postbound.name} is a casual, family-friendly arcade game about sorting mail before time runs out. Available now on Steam.`>
 	<VideoGameStructuredData
 		slot="structured-data"
 		name={postbound.name}

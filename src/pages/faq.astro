@@ -3,9 +3,11 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 import AudioPlayer from '../components/AudioPlayer.astro';
 import audio from '../assets/audio/adelheid.mp3';
+
+import company from '../data/company.json';
 ---
 
-<PageLayout title='FAQ' description=`Frequently asked questions.`>
+<PageLayout title='FAQ' description=`Answers to frequently asked questions about ${company.name}, from how to pronounce our name to where we stand on privacy and generative AI.`>
 	<Fragment slot="page-header">FAQ</Fragment>
 	<article slot="page-content">
 		<h2>How is 'Adelheid' pronounced?</h2>

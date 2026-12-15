@@ -10,7 +10,7 @@ import company from '../data/company.json';
 import social from '../data/social.json';
 ---
 
-<BaseLayout title="Adelheid Software" description="An indie game and software development studio.">
+<BaseLayout title="Adelheid Software" description=`${company.name} is an indie game and software development studio. Check out our games, our software projects, and our technical blog.`>
 	<Fragment slot="structured-data">
 		<WebSiteStructuredData/>
 		<OrganizationStructuredData/>
@@ -20,9 +20,30 @@ import social from '../data/social.json';
 	</PageHeader>
 	<div class="page-content wrapper">
 		<p>{company.legalName} is an indie game and software development studio.
-			Check out our games, software, and other projects via the site navigation.
-			We also have a technical blog where we talk about our experiences and share our knowledge and expertise.
+			We make games, build software that we share freely with others, and write about our experiences along the way.
 		</p>
+
+		<h2>Games</h2>
+		<p>Our first game, Postbound!, is an arcade-style mail sorting game that's out now on Steam.
+			We're also hard at work on Adelkrieg, a conflict simulator, and a new project we can't wait to share more about.
+		</p>
+		<p><a href="/games">See all of our games</a></p>
+
+		<h2>Projects</h2>
+		<p>We develop all kinds of software projects, typically related to games.
+			These are tools we use ourselves and want to freely share with others, like our Godot utilities.
+		</p>
+		<p><a href="/projects">Browse our projects</a></p>
+
+		<h2>Blog</h2>
+		<p>Our technical blog is where we share our knowledge and experiences, from dev blogs and postmortems to tutorials.</p>
+		<p><a href="/blog">Read our blog</a></p>
+
+		<h2>About</h2>
+		<p>We believe that games are people-driven and have the power to inspire and connect us.
+			Read about our mission, our values, and our team.
+		</p>
+		<p><a href="/about">Learn more about us</a></p>
 	</div>
 	<CallToAction title="Subscribe to our newsletter!" href={social.newsletterURL}/>
 </BaseLayout>
