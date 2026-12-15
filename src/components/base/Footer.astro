@@ -2,8 +2,6 @@
 import ThemeToggle from '../ThemeToggle.astro';
 import Separator from '../utility/Separator.astro'
 
-import svgLogo from '../../assets/svg/logo.svg';
-
 import company from '../../data/company.json';
 import social from '../../data/social.json';
 
@@ -62,7 +60,7 @@ const year = new Date().getFullYear(); // The year the site was built
 			<Separator/>
 			<div class="subfooter-end-container">
 				<a href="/" aria-label="Home" class="brand-link">
-					<img src={svgLogo.src} alt=`${company.name} Logo` class="logo roundable" aria-hidden="true"/>
+					<img src="/favicon.png" alt=`${company.name} Logo` class="logo roundable" aria-hidden="true"/>
 				</a>
 
 				<small class="copyright-statement">&copy; 2023-{year} <span class="company-name">{company.legalName}</span> All rights reserved.</small>

@@ -1,15 +1,13 @@
 ---
 import Nav from './Nav.astro';
 
-import svgLogo from '../../assets/svg/logo.svg';
-
 import company from '../../data/company.json';
 ---
 <header>
 	<div class="wrapper">
 		<div class="inner">
 			<a href="/" aria-label="Home" class="site-header-brand">
-				<img src={svgLogo.src} alt=`${company.name} Logo` class="logo roundable" aria-hidden="true"/>
+				<img src="/favicon.png" alt=`${company.name} Logo` class="logo roundable" aria-hidden="true"/>
 			</a>
 			<Nav/>
 		</div>
