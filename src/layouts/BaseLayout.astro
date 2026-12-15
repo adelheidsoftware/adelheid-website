@@ -2,9 +2,10 @@
 interface Props {
 	title: string;
 	description: string;
+	publishedTime?: Date;
 }
 
-const { title, description } = Astro.props;
+const { title, description, publishedTime } = Astro.props;
 
 import MetaTags from '../components/base/MetaTags.astro';
 
@@ -31,7 +32,7 @@ const canonicalURLString = getCanonicalURL(Astro.url.pathname);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<MetaTags title={title} description={description}/>
+		<MetaTags title={title} description={description} publishedTime={publishedTime}/>
 		<link rel="icon" type="image/png" href="/favicon.png" /> <!-- TODO: Fix SVG version and use that instead -->
 		<link rel="canonical" href={canonicalURLString} />
 		<link rel="sitemap" href="/sitemap-index.xml" />

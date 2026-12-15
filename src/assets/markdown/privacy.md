@@ -3,7 +3,7 @@
 
 ## Adelheid Software Ltd.
 
-### Privacy Policy
+# Privacy Policy
 
 **Last modified**: May 12, 2025
 

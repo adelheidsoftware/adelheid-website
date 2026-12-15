@@ -14,7 +14,8 @@ import company from '../../data/company.json';
 export const getStaticPaths = (async ({ paginate }) => {
 	const posts = await getCollection("posts", ({ data }) => import.meta.env.PROD ? !data.draft : true);
 	const sortedPosts = posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-	return paginate(sortedPosts, { pageSize: blogPaginationSize });
+	// The first page is /blog itself (see src/pages/blog.astro), and /blog/1 redirects there
+	return paginate(sortedPosts, { pageSize: blogPaginationSize }).filter((route) => route.props.page.currentPage !== 1);
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;

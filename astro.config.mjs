@@ -13,6 +13,10 @@ export default defineConfig({
 			status: 301,
 			destination: "/favicon.png"
 		},
+		"/blog/1": {
+			status: 301,
+			destination: "/blog"
+		},
 		"/privacy-policy": {
 			status: 301,
 			destination: "/privacy"

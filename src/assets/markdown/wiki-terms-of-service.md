@@ -3,7 +3,7 @@
 
 ## Adelheid Software Ltd.
 
-## Wiki Terms of Service
+# Wiki Terms of Service
 
 **Last modified**: May 12, 2025
 

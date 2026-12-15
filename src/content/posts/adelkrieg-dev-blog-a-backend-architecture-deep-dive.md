@@ -8,7 +8,7 @@ authorTitle: ""
 tags: ["gamedev", "development", "adelkrieg", "backend"]
 ---
 
-# Adelkrieg's Backend Architecture
+## Adelkrieg's Backend Architecture
 
 The backend is at the heart of what makes Adelkrieg work. Over the past year and a half, and especially the past few months, we've been heavily focused on building out the backend architecture for Adelkrieg. A lot of the work hasn't been visually flashy, but it forms the critical infrastructure required to handle multiplayer game sessions, social features, and a scalable game core.
 

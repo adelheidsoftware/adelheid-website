@@ -1,0 +1,40 @@
+---
+import company from '../../data/company.json';
+
+import { getCanonicalURL, organizationId } from '../../constants.ts';
+
+interface Props {
+	title: string;
+	summary: string;
+	pubDate: Date;
+	author: string;
+	tags: string[];
+}
+
+const { title, summary, pubDate, author, tags } = Astro.props;
+
+const canonicalURLString = getCanonicalURL(Astro.url.pathname);
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "BlogPosting",
+	"headline": title,
+	"description": summary,
+	"url": canonicalURLString,
+	"mainEntityOfPage": canonicalURLString,
+	"datePublished": pubDate.toISOString(),
+	"author": {
+		"@type": "Person",
+		"name": author
+	},
+	// The name is repeated here because the organization is only described in full on the home page
+	"publisher": {
+		"@type": "Organization",
+		"@id": organizationId,
+		"name": company.name,
+		"url": getCanonicalURL("/")
+	},
+	"keywords": tags
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

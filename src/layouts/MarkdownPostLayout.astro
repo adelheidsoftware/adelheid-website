@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 
 import LinkChip from '../components/LinkChip.astro';
 import BlogBackButton from '../components/BlogBackButton.astro';
+import BlogPostingStructuredData from '../components/structured-data/BlogPostingStructuredData.astro';
 
 import headerLinkSvg from '../assets/svg/icons/header-link.svg?raw';
 import headerLinkClickedSvg from '../assets/svg/icons/header-link-clicked.svg?raw';
@@ -20,7 +21,15 @@ const formattedDate = frontmatter.pubDate != undefined ? new Intl.DateTimeFormat
 
 import company from '../data/company.json';
 ---
-<BaseLayout title=`${frontmatter.title} | ${company.name} Blog` description={frontmatter.summary}>
+<BaseLayout title=`${frontmatter.title} | ${company.name} Blog` description={frontmatter.summary} publishedTime={frontmatter.pubDate}>
+	<BlogPostingStructuredData
+		slot="structured-data"
+		title={frontmatter.title}
+		summary={frontmatter.summary}
+		pubDate={frontmatter.pubDate}
+		author={frontmatter.author}
+		tags={frontmatter.tags}
+	/>
 	<div class="wrapper">
 		<article class="blog">
 			<div class="blog-header">
