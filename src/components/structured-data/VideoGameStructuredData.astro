@@ -1,0 +1,37 @@
+---
+import { getCanonicalURL, organizationId } from '../../constants.ts';
+
+interface Props {
+	name: string;
+	description: string;
+	// Site-relative path of the game's image, as an imported image's `src` gives it
+	imagePath: string;
+	genres: string[];
+	// ISO 8601 date, e.g. "2024-07-22"
+	datePublished: string;
+	operatingSystem: string;
+	// Store pages and other listings of the same game
+	sameAs: string[];
+}
+
+const { name, description, imagePath, genres, datePublished, operatingSystem, sameAs } = Astro.props;
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "VideoGame",
+	"name": name,
+	"description": description,
+	"url": getCanonicalURL(Astro.url.pathname),
+	"image": new URL(imagePath, Astro.site).href,
+	"genre": genres,
+	"datePublished": datePublished,
+	"applicationCategory": "Game",
+	"gamePlatform": "PC",
+	"operatingSystem": operatingSystem,
+	"playMode": "https://schema.org/SinglePlayer",
+	"author": { "@id": organizationId },
+	"publisher": { "@id": organizationId },
+	"sameAs": sameAs
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

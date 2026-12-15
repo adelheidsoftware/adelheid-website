@@ -14,6 +14,7 @@ const { title, description } = Astro.props;
 ---
 
 <BaseLayout title=`${title} | ${company.name}` description={description}>
+	<slot name="structured-data" slot="structured-data"/>
 	{Astro.slots.has("page-header") &&
 	<PageHeader>
 		<slot name="page-header"/>

@@ -1,24 +1,34 @@
 ---
 import company from '../../data/company.json';
+import social from '../../data/social.json';
 
-const schema = 	{
-		"@context": "https://schema.org",
-		"@type": "Organization",
-		"name": `${company.legalName}`,
-		"description": `${company.name} is an independent game and software development studio.`,
-		"url": `${Astro.site}`,
-		"logo": `${Astro.site}favicon.png`,
-		"email": `${company.contactEmail}`,
-		"founder": "Aaron Yoder",
-		"foundingDate": "2024-01-01",
-		"foundingLocation": {
+import { getCanonicalURL, organizationId } from '../../constants.ts';
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"@id": organizationId,
+	"name": company.name,
+	"legalName": company.legalName,
+	"description": `${company.name} is an independent game and software development studio.`,
+	"url": getCanonicalURL("/"),
+	"logo": new URL("/favicon.png", Astro.site).href,
+	"email": company.contactEmail,
+	"founder": {
+		"@type": "Person",
+		"name": "Aaron Yoder"
+	},
+	"foundingDate": "2024-01-01",
+	"foundingLocation": {
+		"@type": "Place",
+		"address": {
 			"@type": "PostalAddress",
 			"addressRegion": "Ohio",
-			"addressCountry": {
-				"@type": "Country",
-				"name": "United States"
-			}
+			"addressCountry": "US"
 		}
+	},
+	// Search engines match profiles by their final address, so these are not the short links
+	"sameAs": social.profileURLs
 };
 ---
 <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

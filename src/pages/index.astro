@@ -3,12 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 import PageHeader from '../components/base/PageHeader.astro';
 import CallToAction from '../components/CallToAction.astro';
+import OrganizationStructuredData from '../components/structured-data/OrganizationStructuredData.astro';
+import WebSiteStructuredData from '../components/structured-data/WebSiteStructuredData.astro';
 
 import company from '../data/company.json';
 import social from '../data/social.json';
 ---
 
 <BaseLayout title="Adelheid Software" description="An indie game and software development studio.">
+	<Fragment slot="structured-data">
+		<WebSiteStructuredData/>
+		<OrganizationStructuredData/>
+	</Fragment>
 	<PageHeader>
 		<Fragment>{company.name}</Fragment>
 	</PageHeader>

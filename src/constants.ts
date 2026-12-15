@@ -8,4 +8,8 @@ export function getCanonicalURL(pathname: string): string {
 	return new URL(getPagePath(pathname), import.meta.env.SITE).href;
 }
 
+// Identifiers that let structured data on one page refer to an entity described on another
+export const organizationId: string = new URL("/#organization", import.meta.env.SITE).href;
+export const websiteId: string = new URL("/#website", import.meta.env.SITE).href;
+
 export const blogPaginationSize: number = 5;

@@ -1,0 +1,18 @@
+---
+import company from '../../data/company.json';
+import site from '../../data/site.json';
+
+import { getCanonicalURL, organizationId, websiteId } from '../../constants.ts';
+
+// Search engines read the site name shown in results from this, and only on the home page
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"@id": websiteId,
+	"name": site.name,
+	"alternateName": company.legalName,
+	"url": getCanonicalURL("/"),
+	"publisher": { "@id": organizationId }
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

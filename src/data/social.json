@@ -4,5 +4,11 @@
 	"blueskyURL": "https://adelhe.id/bluesky",
 	"discordURL": "https://adelhe.id/discord",
 	"githubURL": "https://adelhe.id/github",
-	"newsletterURL": "https://forms.gle/3Asjnc1AGoBtDxh58"
+	"newsletterURL": "https://forms.gle/3Asjnc1AGoBtDxh58",
+	"profileURLs": [
+		"https://github.com/adelheidsoftware",
+		"https://www.youtube.com/@AdelheidSoftware",
+		"https://www.twitch.tv/adelheidsoftware",
+		"https://bsky.app/profile/adelheid.org"
+	]
 }
